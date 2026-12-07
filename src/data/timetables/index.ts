@@ -1,0 +1,43 @@
+import type { TimetableSlotRecord } from '../../types/campus';
+
+export async function loadAllTimetables(): Promise<readonly TimetableSlotRecord[]> {
+  const batches = await Promise.all([
+    import('./batch_01').then((m) => m.TIMETABLE_BATCH_01),
+    import('./batch_02').then((m) => m.TIMETABLE_BATCH_02),
+    import('./batch_03').then((m) => m.TIMETABLE_BATCH_03),
+    import('./batch_04').then((m) => m.TIMETABLE_BATCH_04),
+    import('./batch_05').then((m) => m.TIMETABLE_BATCH_05),
+    import('./batch_06').then((m) => m.TIMETABLE_BATCH_06),
+    import('./batch_07').then((m) => m.TIMETABLE_BATCH_07),
+    import('./batch_08').then((m) => m.TIMETABLE_BATCH_08),
+    import('./batch_09').then((m) => m.TIMETABLE_BATCH_09),
+    import('./batch_10').then((m) => m.TIMETABLE_BATCH_10),
+    import('./batch_11').then((m) => m.TIMETABLE_BATCH_11),
+    import('./batch_12').then((m) => m.TIMETABLE_BATCH_12),
+    import('./batch_13').then((m) => m.TIMETABLE_BATCH_13),
+    import('./batch_14').then((m) => m.TIMETABLE_BATCH_14),
+    import('./batch_15').then((m) => m.TIMETABLE_BATCH_15),
+    import('./batch_16').then((m) => m.TIMETABLE_BATCH_16),
+    import('./batch_17').then((m) => m.TIMETABLE_BATCH_17),
+    import('./batch_18').then((m) => m.TIMETABLE_BATCH_18),
+    import('./batch_19').then((m) => m.TIMETABLE_BATCH_19),
+    import('./batch_20').then((m) => m.TIMETABLE_BATCH_20),
+    import('./batch_21').then((m) => m.TIMETABLE_BATCH_21),
+    import('./batch_22').then((m) => m.TIMETABLE_BATCH_22),
+    import('./batch_23').then((m) => m.TIMETABLE_BATCH_23),
+    import('./batch_24').then((m) => m.TIMETABLE_BATCH_24),
+    import('./batch_25').then((m) => m.TIMETABLE_BATCH_25),
+    import('./batch_26').then((m) => m.TIMETABLE_BATCH_26),
+    import('./batch_27').then((m) => m.TIMETABLE_BATCH_27),
+    import('./batch_28').then((m) => m.TIMETABLE_BATCH_28),
+    import('./batch_29').then((m) => m.TIMETABLE_BATCH_29),
+    import('./batch_30').then((m) => m.TIMETABLE_BATCH_30),
+    import('./batch_31').then((m) => m.TIMETABLE_BATCH_31),
+    import('./batch_32').then((m) => m.TIMETABLE_BATCH_32),
+    import('./batch_33').then((m) => m.TIMETABLE_BATCH_33),
+    import('./batch_34').then((m) => m.TIMETABLE_BATCH_34),
+    import('./batch_35').then((m) => m.TIMETABLE_BATCH_35),
+    import('./batch_36').then((m) => m.TIMETABLE_BATCH_36),
+  ]);
+  return batches.flat();
+}
